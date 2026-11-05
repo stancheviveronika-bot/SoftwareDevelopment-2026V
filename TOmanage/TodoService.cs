@@ -10,24 +10,32 @@ namespace TOmanage
     internal class TodoService
     {
 
-        private readonly List<TodoItem> todos = new List<TodoItem>();
-        private int nextId = 1;
+        //private readonly List<TodoItem> todos = new List<TodoItem>();
+        // private int nextId = 1;
+
+        private readonly ToDoStorage storage;
+        
+        public TodoService(ToDoStorage storage)
+        {
+            this.storage = storage;
+        }
+
 
         public IReadOnlyList<TodoItem> GetAll()
         {
-            return todos.AsReadOnly();
+            return storage.Todos;
         }
 
         public void Add(string title, string description, DateTime dueDate)
         {
-            TodoItem todoItem = new TodoItem(nextId, title, description, dueDate);
-            todos.Add(todoItem);
-            nextId++;
+            TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
+            storage.Todos.Add(todoItem);
+            storage.NextId++;
         }
 
         public TodoItem FindById(int id)
         {
-            foreach (TodoItem todo in todos)
+            foreach (TodoItem todo in storage.Todos)
             {
                 if (todo.Id == id)
                 {
@@ -40,22 +48,22 @@ namespace TOmanage
 
         public void Complete(int id)
         {
-            TodoItem todo = FindById(id);
+            TodoItem completeTask = FindById(id);
 
-            if (todo == null)
+            if (completeTask == null)
                 throw new ArgumentException("Няма задача с такова ID");
 
-            todo.Completed();
+            completeTask.Completed();
         }
 
         public void Delete(int id)
         {
-            TodoItem todo = FindById(id);
+            TodoItem deleteTask = FindById(id);
 
-            if (todo == null)
+            if (deleteTask == null)
                 throw new ArgumentException("Няма задача с такова ID");
 
-            todos.Remove(todo);
+            storage.Todos.Remove(deleteTask);
 
         }
 
