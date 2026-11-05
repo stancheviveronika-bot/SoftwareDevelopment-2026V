@@ -4,11 +4,8 @@ namespace TOmanage
 {
     internal class Program
     {
-      
-        
-      
-         private readonly static List<TodoItem> tasks = new List<TodoItem>();
-        private static int nextId = 1;
+        static TodoService service = new TodoService();
+
 
         static void Main(string[] args)
         {
@@ -70,9 +67,8 @@ namespace TOmanage
                 Console.Write("Избери Id: ");
             }
 
-            TodoItem deleteTask = FindById(id);
+            service.Delete(id);
 
-            tasks.Remove(deleteTask);
             Console.WriteLine("Задачата е изтрита.");
 
         }
@@ -92,8 +88,12 @@ namespace TOmanage
                 Console.Write("Избери Id: ");
             }
 
-            TodoItem completedTask = FindById(id);
-            completedTask.Completed();
+            service.Complete(id);
+
+            // var todo = new TodoItem(34, "sfa", "sfafaa", new DateTime(2026, 11, 26));
+            //// var todos = service.GetAll();
+            // todos.Add(todo);
+
             Console.WriteLine("Задачата е завършена.");
 
 
@@ -105,36 +105,21 @@ namespace TOmanage
             Console.WriteLine();
             Console.WriteLine("===== Всички задачи  =======");
 
-            if (tasks.Count == 0)
+            var todos = service.GetAll();
+
+            if (todos.Count == 0)
             {
                 Console.WriteLine("Няма въведени задачи");
             }
             else
             {
-                foreach (TodoItem todoItem in tasks)
+                foreach (TodoItem todoItem in todos)
                 {
                     Console.WriteLine($"{todoItem}");
                 }
             }
         }
 
-        static TodoItem FindById(int id)
-        {
-            TodoItem targetTodo = null;
-            foreach (TodoItem todoItem in tasks)
-            {
-                if (todoItem.Id == id)
-                {
-                    targetTodo = todoItem;
-                    break;
-                }
-
-            }
-            if (targetTodo == null)
-                throw new ArgumentException("Няма задача с такова ID");
-
-            return targetTodo;
-        }
 
         private static void AddTodo()
         {
@@ -156,12 +141,13 @@ namespace TOmanage
                 Console.Write("Краен срок: ");
             }
 
-            TodoItem todoItem = new TodoItem(nextId, title, description, dueDate);
-            tasks.Add(todoItem);
-            nextId++;
+            service.Add(title, description, dueDate);
+
             Console.WriteLine("Задачата е добавена.");
 
         }
+
+
     }
 }     
     

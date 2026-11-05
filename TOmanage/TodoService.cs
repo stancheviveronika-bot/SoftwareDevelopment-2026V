@@ -9,53 +9,56 @@ namespace TOmanage
 {
     internal class TodoService
     {
-        private readonly List<TodoItem> todos = new List<TodoItem>();
-        private static int nextId = 1;
 
-        public List<TodoItem> GetAll()
+        private readonly List<TodoItem> todos = new List<TodoItem>();
+        private int nextId = 1;
+
+        public IReadOnlyList<TodoItem> GetAll()
         {
-            return todos;
+            return todos.AsReadOnly();
+        }
+
+        public void Add(string title, string description, DateTime dueDate)
+        {
+            TodoItem todoItem = new TodoItem(nextId, title, description, dueDate);
+            todos.Add(todoItem);
+            nextId++;
         }
 
         public TodoItem FindById(int id)
         {
-            foreach (TodoItem todoItem in todos)
+            foreach (TodoItem todo in todos)
             {
-                if (todoItem.Id == id)
+                if (todo.Id == id)
                 {
-                    return todoItem;
+                    return todo;
                 }
             }
 
             return null;
-
-        }
-        public void Add(string title,string description, DateTime dueDate)
-        {
-            TodoItem todoItem = new TodoItem(nextId, title, description, dueDate);
-            todos.Add(todoItem);
-            nextId++;       
         }
 
         public void Complete(int id)
         {
-            TodoItem completedTask = FindById(id);
+            TodoItem todo = FindById(id);
 
-            if (completedTask == null)
-                throw new AggregateException("Няма задача с такова ID");
+            if (todo == null)
+                throw new ArgumentException("Няма задача с такова ID");
 
-            completedTask.Completed();
+            todo.Completed();
         }
 
         public void Delete(int id)
         {
-            TodoItem deleteTask = FindById(id);
-            if (deleteTask == null)
-                throw new AggregateException("Няма задача с такова ID.");
+            TodoItem todo = FindById(id);
 
-            todos.Remove(deleteTask);
+            if (todo == null)
+                throw new ArgumentException("Няма задача с такова ID");
+
+            todos.Remove(todo);
+
         }
-           
+
 
     }
 }
