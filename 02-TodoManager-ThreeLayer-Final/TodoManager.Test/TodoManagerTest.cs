@@ -46,5 +46,18 @@ namespace TodoManager.Test
 
 
         }
+
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase("  A  ")]
+        [TestCase("Ab")]
+        public void Title_WhenInvalid_TrowArgumentExeption(string title)
+        {
+            //Arrange
+            TodoItem todo = new TodoItem(1,"Учебна задача","",DateTime.Today);
+
+            //Act and Assert
+            Assert.Throws<ArgumentException>(() => todo.Title = title);
+        }
     }
 }

@@ -38,6 +38,19 @@ namespace TodoManager_ThreeLayer_Final
             }
         }
 
+        [JsonIgnore]
+        public string Status
+        {
+            get
+            {
+
+                if (isCompleted) return "Завърчен";
+                else if (DueDate.Date < DateTime.Today) return "Пресрочена";
+                else return "Незавършена";
+            }
+        }
+
+
         [JsonConstructor]
         public TodoItem(int id, string title, string description, DateTime dueDate, bool isCompleted)
         {
@@ -79,9 +92,9 @@ namespace TodoManager_ThreeLayer_Final
 
         public override string ToString()
         {
-            var status = IsCompleted ? "Завършена" : "Незавършена";
+            //var status = IsCompleted ? "Завършена" : "Незавършена";
 
-            return $"{Id}. {Title} | {Description} | {DueDate:d} | {status}";
+            return $"{Id}. {Title} | {Description} | {DueDate:d} | {Status}";
         }
     }
 }
