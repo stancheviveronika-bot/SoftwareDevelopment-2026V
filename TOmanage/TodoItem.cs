@@ -54,6 +54,7 @@ namespace TOmanage
             }
         }
 
+        public TodoItem() { }
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)

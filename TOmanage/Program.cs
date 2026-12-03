@@ -9,8 +9,9 @@ namespace TOmanage
 
         static void Main(string[] args)
         {
-            ToDoStorage storage = new ToDoStorage();
-            TodoService service = new TodoService(storage);
+            // ToDoStorage storage = new ToDoStorage();
+            FileStorage fileStorage = new FileStorage("todos.json");
+            TodoService service = new TodoService(fileStorage);
             while (true)
             {
                 Menu();

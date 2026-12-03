@@ -14,10 +14,12 @@ namespace TOmanage
         // private int nextId = 1;
 
         private readonly ToDoStorage storage;
+        private readonly FileStorage fileStorage;
         
-        public TodoService(ToDoStorage storage)
+        public TodoService(FileStorage file)
         {
-            this.storage = storage;
+            fileStorage = file;
+            this.storage = fileStorage.Load();
         }
 
 
@@ -31,6 +33,8 @@ namespace TOmanage
             TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
             storage.Todos.Add(todoItem);
             storage.NextId++;
+
+            fileStorage.Save(storage);
         }
 
         public TodoItem FindById(int id)
@@ -54,6 +58,8 @@ namespace TOmanage
                 throw new ArgumentException("Няма задача с такова ID");
 
             completeTask.Completed();
+
+            fileStorage.Save(storage);
         }
 
         public void Delete(int id)
@@ -64,6 +70,7 @@ namespace TOmanage
                 throw new ArgumentException("Няма задача с такова ID");
 
             storage.Todos.Remove(deleteTask);
+            fileStorage.Save(storage);
 
         }
 
