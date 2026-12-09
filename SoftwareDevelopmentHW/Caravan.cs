@@ -42,5 +42,17 @@ namespace SoftwareDevelopmentHW
 
         }
 
+        public bool Reserve()
+        {
+            if (IsAvailable)
+            {
+                IsAvailable = false;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
     }

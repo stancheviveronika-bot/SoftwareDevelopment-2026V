@@ -34,6 +34,18 @@ namespace SoftwareDevelopmentHW
             Console.WriteLine(result2);
             Console.WriteLine(result3);
             Console.WriteLine(result4);
+
+
+            Console.WriteLine();
+
+            //проверка на метода Reserve
+            bool reserved  = caravan1.Reserve();
+            Console.WriteLine(reserved);
+            caravan1.PrintInfo();
+
+            Console.WriteLine();
+
+            caravan2.PrintInfo ();
         }
     }
 }
