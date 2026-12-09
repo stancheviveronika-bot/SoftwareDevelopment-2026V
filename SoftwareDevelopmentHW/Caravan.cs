@@ -42,7 +42,7 @@ namespace SoftwareDevelopmentHW
 
         }
 
-        public bool Reserve()
+        public bool Reserve()//trqbva da dobavq metod
         {
             if (IsAvailable)
             {
@@ -54,5 +54,11 @@ namespace SoftwareDevelopmentHW
                 return false;
             }
         }
+
+        public void Release()
+        {
+            IsAvailable = true;
+        }
+
     }
-    }
+}

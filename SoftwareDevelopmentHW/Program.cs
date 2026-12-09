@@ -18,7 +18,7 @@ namespace SoftwareDevelopmentHW
 
             Console.WriteLine();
 
-            
+
             caravan2.PrintInfo();
 
             Console.WriteLine();
@@ -38,14 +38,25 @@ namespace SoftwareDevelopmentHW
 
             Console.WriteLine();
 
-            //проверка на метода Reserve
-            bool reserved  = caravan1.Reserve();
+            ///Проверка на метода Reserve
+            bool reserved = caravan1.Reserve();
             Console.WriteLine(reserved);
+
+             //Показваме състоянието след резервиране
             caravan1.PrintInfo();
+            Console.WriteLine();
+            caravan2.PrintInfo();
 
             Console.WriteLine();
 
-            caravan2.PrintInfo ();
+            //Освобождаваме първата каравана
+            caravan1.Release();
+
+            Console.WriteLine("След освобождаване:");
+            //Показваме състоянието след освобождаване
+            caravan1.PrintInfo();
+            Console.WriteLine();
+            caravan2.PrintInfo();
         }
     }
 }
