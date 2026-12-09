@@ -53,6 +53,10 @@ namespace SoftwareDevelopmentHW
 
             Console.WriteLine("Reserve result: " + reserved);
 
+            bool reservedAgain = caravan1.Reserve();
+
+            Console.WriteLine("Second reserve result: " + reservedAgain);
+
             caravan1.PrintInfo();
 
             Console.WriteLine();
@@ -135,10 +139,35 @@ namespace SoftwareDevelopmentHW
                 }
             }
 
+
             Console.WriteLine();
 
+           
+
+
             //проверка на оригиналния обект
-            caravan2.PrintInfo();
+            caravan1.PrintInfo();
+
+            Console.WriteLine();
+
+
+            Console.WriteLine("Свободни каравани:");
+
+            List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
+
+            if (availableCaravans.Count == 0)
+            {
+                Console.WriteLine("Няма свободни каравани");
+            }
+            else
+            {
+                foreach (Caravan caravan in availableCaravans)
+                {
+                    caravan.PrintInfo();
+
+                    Console.WriteLine();
+                }
+            }
 
             Console.ReadKey();
         }
@@ -155,6 +184,31 @@ namespace SoftwareDevelopmentHW
             }
 
             return null;
+        }
+
+        static List<Caravan> GetAvailableCaravans(List<Caravan> caravans)
+        {
+            //Създваме нов празен списък
+
+            List<Caravan> availableCaravans = new List<Caravan>();
+
+            //oбхождаме всички каравани
+
+            foreach (Caravan caravan in caravans)
+            {
+                //проверяваме дали караваната е свободна
+
+                if (caravan.IsAvailable == true)
+                {
+                    //Добавяме свободната каравана в новия списък
+
+                    availableCaravans.Add(caravan);
+                }
+            }
+
+            //Връщаме новия списък
+
+            return availableCaravans;
         }
     }
 
