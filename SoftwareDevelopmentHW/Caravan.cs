@@ -26,6 +26,14 @@ namespace SoftwareDevelopmentHW
 
 
 
-    }
+        public void PrintInfo()
+        {
+            Console.WriteLine("ID:" + Id);
+            Console.WriteLine("Model:" + Model);
+            Console.WriteLine("Min Guests:" + MinGuests);
+            Console.WriteLine("Max Guests:" + MaxGuests);
+            Console.WriteLine("Is Available:" + IsAvailable);
+        }
+
     
     }
