@@ -13,71 +13,87 @@ namespace SoftwareDevelopmentHW
         static void Main(string[] args)
         {
 
-          
-                Caravan caravan1 = new Caravan(1, "Family", 2, 5, true);
-                Caravan caravan2 = new Caravan(2, "Mini", 1, 2, true);
-                Caravan caravan3 = new Caravan(3, "Adventure", 4, 8, true);
 
-                List<Caravan> caravans = new List<Caravan>();
+            Caravan caravan1 = new Caravan(1, "Family", 2, 5, true);
+            Caravan caravan2 = new Caravan(2, "Mini", 1, 2, true);
+            Caravan caravan3 = new Caravan(3, "Adventure", 4, 8, true);
 
-                caravans.Add(caravan1);
-                caravans.Add(caravan2);
-                caravans.Add(caravan3);
+            List<Caravan> caravans = new List<Caravan>();
 
-
-                caravan1.PrintInfo();
-
-                Console.WriteLine();
-
-                caravan2.PrintInfo();
-
-                Console.WriteLine();
+            caravans.Add(caravan1);
+            caravans.Add(caravan2);
+            caravans.Add(caravan3);
 
 
-                //\Проверка на метода CanAccommodate
-                bool result1 = caravan1.CanAccommodate(2);
-                bool result2 = caravan1.CanAccommodate(5);
-                bool result3 = caravan1.CanAccommodate(1);
-                bool result4 = caravan2.CanAccommodate(3);
+            caravan1.PrintInfo();
 
-                Console.WriteLine("Family with 2 guests: " + result1);
-                Console.WriteLine("Family with 5 guests: " + result2);
-                Console.WriteLine("Family with 1 guest: " + result3);
-                Console.WriteLine("Mini with 3 guests: " + result4);
+            Console.WriteLine();
 
-                Console.WriteLine();
+            caravan2.PrintInfo();
+
+            Console.WriteLine();
 
 
-                //Проверка на метода Reserve
-                bool reserved = caravan1.Reserve();
+            //\Проверка на метода CanAccommodate
+            bool result1 = caravan1.CanAccommodate(2);
+            bool result2 = caravan1.CanAccommodate(5);
+            bool result3 = caravan1.CanAccommodate(1);
+            bool result4 = caravan2.CanAccommodate(3);
 
-                Console.WriteLine("Reserve result: " + reserved);
+            Console.WriteLine("Family with 2 guests: " + result1);
+            Console.WriteLine("Family with 5 guests: " + result2);
+            Console.WriteLine("Family with 1 guest: " + result3);
+            Console.WriteLine("Mini with 3 guests: " + result4);
 
-                caravan1.PrintInfo();
-
-                Console.WriteLine();
-
-                caravan2.PrintInfo();
-
-                Console.WriteLine();
-
-
-                //oсвобождаваме
-                caravan1.Release();
-
-                Console.WriteLine("After Release:");
-
-                caravan1.PrintInfo();
-
-                Console.WriteLine();
-
-                caravan2.PrintInfo();
-
-                Console.WriteLine();
+            Console.WriteLine();
 
 
-                //Проверка на метода findbyid
-                Caravan found = FindById(caravans, 2);
+            //Проверка на метода Reserve
+            bool reserved = caravan1.Reserve();
+
+            Console.WriteLine("Reserve result: " + reserved);
+
+            caravan1.PrintInfo();
+
+            Console.WriteLine();
+
+            caravan2.PrintInfo();
+
+            Console.WriteLine();
+
+
+            //oсвобождаваме
+            caravan1.Release();
+
+            Console.WriteLine("After Release:");
+
+            caravan1.PrintInfo();
+
+            Console.WriteLine();
+
+            caravan2.PrintInfo();
+
+            Console.WriteLine();
+
+
+            //Проверка на метода findbyid
+            Console.WriteLine("Въведи Id на караваната:");
+
+            int id;
+
+            bool isNumber = int.TryParse(Console.ReadLine(), out id);
+
+            if (!isNumber)
+            {
+                Console.WriteLine("Невалиден формат");
+            }
+            else if (id <= 0)
+            {
+                Console.WriteLine("Id трябва да е положително");
+            }
+            else
+            {
+                Caravan found = FindById(caravans, id);
 
                 if (found == null)
                 {
@@ -89,40 +105,61 @@ namespace SoftwareDevelopmentHW
 
                     found.PrintInfo();
 
-                    Console.WriteLine();
+                    Console.WriteLine("Въведи брой гости:");
 
-                    bool result = found.Reserve();
+                    int guests;
 
-                    Console.WriteLine("Reserve result: " + result);
+                    bool isValidNumber = int.TryParse(Console.ReadLine(), out guests);
 
-                    Console.WriteLine();
-
-                    found.PrintInfo();
-                }
-
-                Console.WriteLine();
-
-                ///Проверка на оригиналния обект
-                caravan2.PrintInfo();
-
-                Console.ReadKey();
-            }
-
-
-            //Метод за търсене по Id
-            static Caravan FindById(List<Caravan> caravans, int id)
-            {
-                foreach (Caravan caravan in caravans)
-                {
-                    if (caravan.Id == id)
+                    if (!isValidNumber)
                     {
-                        return caravan;
+                        Console.WriteLine("Невалиден формат");
+                    }
+                    else if (guests <= 0)
+                    {
+                        Console.WriteLine("Броят гости трябва да е положителен");
+                    }
+                    else
+                    {
+                        bool suitable = found.CanAccommodate(guests);
+
+                        if (suitable)
+                        {
+                            Console.WriteLine("Караваната е подходяща");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Караваната не е подходяща");
+                        }
                     }
                 }
-
-                return null;
             }
 
+            Console.WriteLine();
+
+            //проверка на оригиналния обект
+            caravan2.PrintInfo();
+
+            Console.ReadKey();
         }
 
+        //Метод за търсене по  id
+        static Caravan FindById(List<Caravan> caravans, int id)
+        {
+            foreach (Caravan caravan in caravans)
+            {
+                if (caravan.Id == id)
+                {
+                    return caravan;
+                }
+            }
+
+            return null;
+        }
     }
+
+}
+
+   
+
+     
