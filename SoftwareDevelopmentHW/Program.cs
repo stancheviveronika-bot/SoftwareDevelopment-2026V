@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml;
 
 namespace SoftwareDevelopmentHW
 {
@@ -20,6 +21,19 @@ namespace SoftwareDevelopmentHW
             
             caravan2.PrintInfo();
 
+            Console.WriteLine();
+
+
+            ///проверка на метода CanAccommodate
+            bool result1 = caravan1.CanAccommodate(2);
+            bool result2 = caravan1.CanAccommodate(5);
+            bool result3 = caravan1.CanAccommodate(1);
+            bool result4 = caravan2.CanAccommodate(3);
+
+            Console.WriteLine(result1);
+            Console.WriteLine(result2);
+            Console.WriteLine(result3);
+            Console.WriteLine(result4);
         }
     }
 }

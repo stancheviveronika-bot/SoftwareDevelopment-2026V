@@ -36,7 +36,11 @@ namespace SoftwareDevelopmentHW
         }
 
 
-        
+        public bool CanAccommodate(int guests)
+        {
+            return guests >= MinGuests && guests <= MaxGuests;
+
+        }
 
     }
     }
