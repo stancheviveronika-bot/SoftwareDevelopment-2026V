@@ -67,5 +67,24 @@ namespace TodoManager.Test
             //Act and Assert
             Assert.Throws<ArgumentException>(() => todo.Title = title);
         }
+
+        [Test]
+        public void Completed_WhenActive_MarksAsComleted()
+        {
+            todo.Completed();
+            Assert.That(todo.IsCompleted, Is.True);
+        }
+
+        [Test]
+        public void Complete_WhenAlreadyCompleted_ThrowsExeption()
+        {
+            todo.Completed();
+            Assert.Throws<InvalidOperationException>(()=>todo.Completed());
+
+
+        }
+
+       
+        
     }
 }
