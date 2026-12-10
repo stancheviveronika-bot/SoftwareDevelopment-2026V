@@ -7,6 +7,14 @@ namespace TodoManager.Test
     [TestFixture]
     internal class TodoManagerTest
     {
+        private TodoItem todo;
+        [SetUp]
+        public void SetUp()
+        {
+            todo = new TodoItem(1,
+                "Учебна задача", "",
+                DateTime.Today);
+        }
 
         [TestCase(-1, true, true)]
         [TestCase(-1, false, false)]
